@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { catalogue } from '../lib/data';
+
+const { source, glossary } = catalogue;
+---
+
+<Layout title="Tentang & Glossary — Kitab Audio" description="Tentang Kitab Audio dan glossary istilah review audio.">
+  <main class="article">
+    <div class="article-top">
+      <a class="back-link" href="/">← Beranda</a>
+      <ThemeToggle />
+    </div>
+    <h1>Tentang Kitab Audio</h1>
+    <p class="lead">
+      Katalog &amp; tier list audio gear oleh <strong>{source.author}</strong> (
+      <a href={source.instagram} target="_blank" rel="noopener noreferrer">{source.handle}</a>).
+    </p>
+
+    <div class="notice">{source.disclaimer}</div>
+
+    <div class="modal-section">
+      <h3 class="section-h">Temukan penulisnya</h3>
+      <div class="modal-links" style="margin: 8px 0 0;">
+        <a class="btn" href={source.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn" href={source.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn" href={source.threads} target="_blank" rel="noopener noreferrer">Threads</a>
+        <a class="btn" href={source.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3 class="section-h">Glossary</h3>
+      {glossary.map((g) => (
+        <div class="glossary-item">
+          <div class="term">{g.term}</div>
+          <div class="meaning">{g.meaning}</div>
+          {g.example && <div class="example">Contoh: {g.example}</div>}
+        </div>
+      ))}
+    </div>
+  </main>
+</Layout>

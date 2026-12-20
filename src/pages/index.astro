@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { catalogue, GROUPS, CATEGORY_ICONS } from '../lib/data';
+
+const { source } = catalogue;
+const total = catalogue.products.length;
+---
+
+<Layout title="Kitab Audio — Katalog Audio Gear" description="Katalog & tier list audio gear oleh Fernanda Gunsan — TWS, IEM, Headphone, DAC, speaker, dan lainnya.">
+  <div class="home">
+    <header class="home-top">
+      <div class="brand">
+        <h1>Kitab Audio</h1>
+        <span class="byline">
+          oleh <a href={source.instagram} target="_blank" rel="noopener noreferrer">{source.handle}</a>
+        </span>
+      </div>
+      <ThemeToggle />
+    </header>
+
+    <section class="hero">
+      <h2>Katalog &amp; tier list audio gear</h2>
+      <p class="hero-sub">
+        {total} produk · TWS, IEM, headphone, DAC, speaker, dan lainnya.
+        Review subjektif — <em>trust your ears</em>.
+      </p>
+      <form class="home-search" action="/katalog" method="get">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+          <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" name="q" placeholder="Cari produk…" autocomplete="off" />
+      </form>
+      <a class="btn primary hero-cta" href="/katalog">Lihat semua produk →</a>
+    </section>
+
+    <section class="tiles">
+      {GROUPS.map((group) => {
+        const cats = catalogue.categories.filter((c) => c.group === group.slug);
+        if (!cats.length) return null;
+        return (
+          <div class="group">
+            <h3 class="group-title">{group.label}</h3>
+            <div class="tile-grid">
+              {cats.map((c) => {
+                const meta = CATEGORY_ICONS[c.slug] ?? { icon: '🎧', color: '#f2b544' };
+                return (
+                  <a class="tile" href={`/katalog?cat=${c.slug}`}>
+                    <span class="tile-icon" style={`background:${meta.color}1f;`}>
+                      {meta.icon}
+                    </span>
+                    <span class="tile-name">{c.name}</span>
+                    <span class="tile-count">{c.count}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  </div>
+</Layout>

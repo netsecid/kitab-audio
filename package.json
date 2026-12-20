@@ -1,0 +1,22 @@
+{
+  "name": "kitab-audio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kitab Audio — katalog audio gear oleh Fernanda Gunsan (mobile-first, static).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "extract": "python3 scripts/extract.py"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@vercel/analytics": "^2.0.1",
+    "astro": "^7.5.2",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

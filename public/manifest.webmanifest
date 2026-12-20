@@ -1,0 +1,18 @@
+{
+  "name": "Kitab Audio",
+  "short_name": "Kitab Audio",
+  "description": "Katalog audio gear oleh Fernanda Gunsan — review subjektif, trust your ears.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
